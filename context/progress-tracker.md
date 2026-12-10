@@ -1,15 +1,27 @@
 # Progress Tracker
 
-Last synchronized: 2026-11-18
+Last synchronized: 2026-12-10
 
 Current runtime facts and limitations are maintained in `current-state.md`.
 Doc/code mismatch analysis: `docs/walletsub-feature01/analysis-report.md`.
 
 ## Active
 
-(No active blocking items; rewards-build implementation completed and verified)
+(No active blocking items; rewards-build implementation and full UI/UX mirror specification completed and verified)
 
 ## Completed
+
+### Rewards Build Full UI/UX Flow Mirror & Default Design System Upgrade (2026-12-10)
+- Removed stale duplicate `skills/rewards-build/stages/03-production.md` and updated `native-setup.md` with full Android/iOS camera, photo-library, biometric, and `allowBackup="false"` requirements.
+- Added complete lossless UI/UX specifications under `skills/rewards-build/references/`:
+  - `ux-flows.md` (all 26 named routes + `RewardsRecoveryPage`, startup routing state machine, 9 end-to-end journeys, role-switching matrix, `QrInputAdapter` rules, controller lifetime invariants)
+  - `screens-wallet.md` (shared Wallet primitives, all 18 Builder Wallet screens slot-by-slot, and `RewardsRecoveryPage` wiring)
+  - `screens-app-master.md` (shared App Master primitives, `BuilderRosterSection`, and all 8 App Master screens slot-by-slot)
+  - `copy-and-errors.md` (all 4 date/time formats, 3 confirmation dialogs, 3 snackbars, validation/fallback error strings, and error placement rules)
+  - `default-design-system.md` (host design system resolution rule, abstract component mapping, and exact Material 3 default theme fallback extracted from `AppColors`/`AppDimens`/`AppTheme`)
+  - `parity-checklist.md` (27-surface parity checklist and widget-test assertions template)
+- Rewrote `ui-recipes.md`, `SKILL.md`, `stages/00-preflight.md`, and `stages/03-ui-integration.md` to enforce the Full-Flow Mirror Protocol.
+- Verified with automated lossless route/string/link parity check, zero-context blind subagent parity test, `.\skills\rewards-build\scripts\verify.ps1 -Act 1`, `flutter analyze`, and `flutter test`.
 
 ### Rewards Build Full Implementation & Verification (2026-11-18)
 - **Step 1 (Baseline Hygiene & Branching)**: Switched to `feature/rewards-build`, resolved unawaited future at line 1381, cleaned up 33 brace lints, and formatted.

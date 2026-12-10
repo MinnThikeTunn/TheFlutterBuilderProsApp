@@ -43,6 +43,6 @@ This script autonomously:
 ## Step 3: Architecture Boundaries
 
 Remember the headless rules:
-- `packages/rewards_sdk/` must contain zero UI, GetX, or Bloc imports.
-- Presentation code in `lib/` interacts solely through `rewards_sdk.dart` models and public interfaces.
+- `packages/rewards_sdk/lib/rewards_sdk.dart` and core SDK services must contain zero UI, GetX, or Bloc imports; `packages/rewards_sdk/lib/rewards_recovery_page.dart` is the sole intentionally SDK-owned Material recovery boundary.
+- Presentation code in `lib/` interacts solely through `rewards_sdk.dart` models/interfaces and pushes `RewardsRecoveryPage` directly.
 - `sandbox.dart` is strictly for tests and local emulation; it is never exported by `rewards_sdk.dart`.

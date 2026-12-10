@@ -1,6 +1,6 @@
 # Rewards Build Skill — Comprehensive Step-by-Step Test Plan
 
-This test plan defines the end-to-end verification strategy for the **BuilderPros Rewards SDK (Headless Capability)** and its accompanying **Rewards Build Skill Suite**, mapped directly against the specifications in [build-plan.docx](file:///D:/TheFlutterBuilderProsApp/rewards-build-skill/build-plan.docx).
+This test plan defines the end-to-end verification strategy for the **BuilderPros Rewards SDK (Headless Capability)** and its accompanying **Rewards Build Skill Suite**.
 
 ---
 
@@ -46,7 +46,7 @@ flowchart TD
 | # | Action | Command | Expected Output / Invariant |
 |:---|:---|:---|:---|
 | 2.1 | Run bootstrap script | `powershell -File .\skills\rewards-build\scripts\bootstrap.ps1` | Resolves dependencies in `packages/rewards_sdk`, `templates/rewards_harness`, and root app. Writes `.rewards/installed.json` with version `0.1.0`. |
-| 2.2 | Verify `pubspec.yaml` in SDK package | Inspect [pubspec.yaml](file:///D:/TheFlutterBuilderProsApp/packages/rewards_sdk/pubspec.yaml) | Zero UI dependencies. Only: `flutter`, `cryptography`, `flutter_secure_storage`, `http`, `local_auth`, `shared_preferences`. |
+| 2.2 | Verify `pubspec.yaml` in SDK package | Inspect `packages/rewards_sdk/pubspec.yaml` | Zero UI dependencies. Only: `flutter`, `cryptography`, `flutter_secure_storage`, `http`, `local_auth`, `shared_preferences`. |
 
 ---
 
@@ -59,7 +59,7 @@ flowchart TD
 | 3.2 | Check harness formatting | `dart format --output=none --set-exit-if-changed templates/rewards_harness` | 0 changed files, exit code `0`. |
 | 3.3 | Static analysis of `rewards_sdk` | `cd packages/rewards_sdk; flutter analyze` | `No issues found!`, exit code `0`. |
 | 3.4 | Static analysis of `rewards_harness` | `cd templates/rewards_harness; flutter analyze` | `No issues found!`, exit code `0`. |
-| 3.5 | Validate export boundary | Inspect [rewards_sdk.dart](file:///D:/TheFlutterBuilderProsApp/packages/rewards_sdk/lib/rewards_sdk.dart) | Does **NOT** export `sandbox.dart`. |
+| 3.5 | Validate export boundary | Inspect `packages/rewards_sdk/lib/rewards_sdk.dart` | Does **NOT** export `sandbox.dart`. |
 | 3.6 | Host app regression & import boundary | `flutter test test/wallet_sdk_import_boundary_test.dart test/qr_input_adapter_test.dart` | All tests pass, proving backward-compatible re-exports and boundary compliance. |
 
 ---
@@ -80,7 +80,7 @@ flowchart TD
 > [!TIP]
 > Execute the complete sandbox suite directly:
 > ```powershell
-> cd D:\TheFlutterBuilderProsApp\packages\rewards_sdk
+> cd packages/rewards_sdk
 > flutter test test/sandbox_test.dart
 > ```
 > Expected output: All 6 flows pass in `< 5.0 seconds`.
@@ -92,18 +92,18 @@ flowchart TD
 
 | # | Test Suite | File Link | Coverage Focus |
 |:---|:---|:---|:---|
-| 5.1 | Key Generation & StrKey | [wallet_sdk_strkey_test.dart](file:///D:/TheFlutterBuilderProsApp/packages/rewards_sdk/test/wallet_sdk_strkey_test.dart) | Ed25519 seed encoding, checksums, public account validation. |
-| 5.2 | Protocol Serialization | [wallet_sdk_protocol_test.dart](file:///D:/TheFlutterBuilderProsApp/packages/rewards_sdk/test/wallet_sdk_protocol_test.dart) | XDR envelope packing, change trust operations, payment operations. |
-| 5.3 | Transfer Authentication | [wallet_sdk_authorization_test.dart](file:///D:/TheFlutterBuilderProsApp/packages/rewards_sdk/test/wallet_sdk_authorization_test.dart) | Biometric gates, prompt timeouts, cancellation handling. |
-| 5.4 | Active Rewards & Balances | [wallet_sdk_active_rewards_test.dart](file:///D:/TheFlutterBuilderProsApp/packages/rewards_sdk/test/wallet_sdk_active_rewards_test.dart) | Balance parsing, reserve locks, non-native asset isolation. |
-| 5.5 | Transfer Submission & Send | [wallet_sdk_send_test.dart](file:///D:/TheFlutterBuilderProsApp/packages/rewards_sdk/test/wallet_sdk_send_test.dart) | Multi-operation atomic transactions, nonce increments, sequence tracking. |
-| 5.6 | Backup & Disaster Recovery | [wallet_sdk_recovery_test.dart](file:///D:/TheFlutterBuilderProsApp/packages/rewards_sdk/test/wallet_sdk_recovery_test.dart) | PBKDF2 (210,000 rounds HMAC-SHA256) + AES-GCM encryption/decryption. |
-| 5.7 | Transport & Horizon Errors | [wallet_sdk_transport_test.dart](file:///D:/TheFlutterBuilderProsApp/packages/rewards_sdk/test/wallet_sdk_transport_test.dart) | HTTP 429 backoff, 502 gateway fallback, malformed JSON handling. |
+| 5.1 | Key Generation & StrKey | `packages/rewards_sdk/test/wallet_sdk_strkey_test.dart` | Ed25519 seed encoding, checksums, public account validation. |
+| 5.2 | Protocol Serialization | `packages/rewards_sdk/test/wallet_sdk_protocol_test.dart` | XDR envelope packing, change trust operations, payment operations. |
+| 5.3 | Transfer Authentication | `packages/rewards_sdk/test/wallet_sdk_authorization_test.dart` | Biometric gates, prompt timeouts, cancellation handling. |
+| 5.4 | Active Rewards & Balances | `packages/rewards_sdk/test/wallet_sdk_active_rewards_test.dart` | Balance parsing, reserve locks, non-native asset isolation. |
+| 5.5 | Transfer Submission & Send | `packages/rewards_sdk/test/wallet_sdk_send_test.dart` | Multi-operation atomic transactions, nonce increments, sequence tracking. |
+| 5.6 | Backup & Disaster Recovery | `packages/rewards_sdk/test/wallet_sdk_recovery_test.dart` | PBKDF2 (210,000 rounds HMAC-SHA256) + AES-GCM encryption/decryption. |
+| 5.7 | Transport & Horizon Errors | `packages/rewards_sdk/test/wallet_sdk_transport_test.dart` | HTTP 429 backoff, 502 gateway fallback, malformed JSON handling. |
 
 > [!NOTE]
 > Run all unit tests:
 > ```powershell
-> cd D:\TheFlutterBuilderProsApp\packages\rewards_sdk
+> cd packages/rewards_sdk
 > flutter test
 > ```
 > All 24 test files (130 total tests) must pass.
