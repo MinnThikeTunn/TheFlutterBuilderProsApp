@@ -136,10 +136,10 @@ flowchart TD
 
 | # | Action | Command | Expected Output / Invariant |
 |:---|:---|:---|:---|
-| 8.1 | Run testnet seeding | `powershell -File .\skills\rewards-build\scripts\seed-testnet.ps1` | 1. Generates Issuer & Distributor keypairs.<br>2. Funds both via Friendbot with exponential retry on HTTP 429.<br>3. Submits `change_trust` operation for `REWARD`.<br>4. Mints 100,000 `REWARD` tokens to Distributor.<br>5. Saves secrets to `.secrets/testnet-authority.json`. |
+| 8.1 | Run testnet seeding | `powershell -File .\skills\rewards-build\scripts\seed-testnet.ps1` | 1. Generates Issuer & Distributor keypairs.<br>2. Funds both via Testnet faucet with exponential retry on HTTP 429.<br>3. Submits `change_trust` operation for `REWARD`.<br>4. Mints 100,000 `REWARD` tokens to Distributor.<br>5. Developer stores authority credentials in OS secure storage / environment variables (never in plaintext agent files). |
 | 8.2 | Verify Distributor Balances | Query Horizon API for Distributor account | Exactly two balances: native XLM (`~9,997.9 XLM`) and credit `REWARD` (`100000.0000000`). |
-| 8.3 | Run Act 2 Verification Gate | `powershell -File .\skills\rewards-build\scripts\verify.ps1 -Act 2` | Verifies presence of `.secrets/testnet-authority.json` and active Horizon connectivity. Updates `.rewards/state.json` to `{ "act": 2, ... }`. |
-| 8.4 | Live App Master Activation (Dual Role / Emulator) | Run host app with `--dart-define=WALLET_PUBLIC_TESTNET_HORIZON=true` | Import Distributor secret from `.secrets/testnet-authority.json`. Complete Builder activation live on Testnet ledger. Status becomes `active`. |
+| 8.3 | Run Act 2 Verification Gate | `powershell -File .\skills\rewards-build\scripts\verify.ps1 -Act 2` | Verifies `REWARDS_TESTNET_HORIZON_URL` configuration and updates `.rewards/state.json` to `{ "act": 2, ... }`. |
+| 8.4 | Live App Master Activation (Dual Role / Emulator) | Run host app with `--dart-define=WALLET_PUBLIC_TESTNET_HORIZON=true` | Enter Distributor secret directly in App Master UI. Complete Builder activation live on Testnet ledger. Status becomes `active`. |
 | 8.5 | Live Testnet Transfer | Initiate transfer from Builder to Distributor | Transfer confirms on-chain (`confirmed`). `getRewardsHistory()` returns payment transaction hash matching Stellar Expert Testnet explorer. |
 
 ---

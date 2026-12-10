@@ -23,12 +23,7 @@ try {
         dart run tool/seed_testnet.dart
     }
 
-    $secretsPath = Join-Path $RepoRoot ".secrets\testnet-authority.json"
-    if (Test-Path $secretsPath) {
-        Write-Host "`n[SUCCESS] Authority secrets saved to: $secretsPath" -ForegroundColor Green
-    } else {
-        Write-Warning "Secrets file was not found at expected location: $secretsPath"
-    }
+    Write-Host "`n[COMPLETE] Store any generated testnet credentials in your local OS keychain or environment variables; never commit or share plaintext key files." -ForegroundColor Green
 } finally {
     Pop-Location
 }

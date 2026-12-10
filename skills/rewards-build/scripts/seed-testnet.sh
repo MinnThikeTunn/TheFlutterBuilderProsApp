@@ -10,9 +10,4 @@ echo "Repository root: $REPO_ROOT"
 cd "$REPO_ROOT/packages/rewards_sdk"
 dart run tool/seed_testnet.dart
 
-SECRETS_PATH="$REPO_ROOT/.secrets/testnet-authority.json"
-if [ -f "$SECRETS_PATH" ]; then
-  echo -e "\n[SUCCESS] Authority secrets saved to: $SECRETS_PATH"
-else
-  echo "Warning: Secrets file was not found at: $SECRETS_PATH"
-fi
+echo -e "\n[COMPLETE] Store any generated testnet credentials in your local OS keychain or environment variables; never commit or share plaintext key files."

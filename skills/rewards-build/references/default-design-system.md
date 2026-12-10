@@ -6,7 +6,7 @@ Before generating any Builder Rewards or App Master UI, inspect the host Flutter
 
 - **Case A — Host App HAS a Design System** (custom `ThemeData`, `ColorScheme`, typography, or shared button/card/input components):
   - Render all UI using the **host app's** colors, typography, corner radii, elevations, logo/branding, and shared widgets.
-  - **NEVER** alter screen slot order, button placement, button hierarchy (primary vs. secondary vs. tertiary vs. icon), icons, dialogs, snackbars, or exact UI copy defined in `screens-wallet.md`, `screens-app-master.md`, and `copy-and-errors.md`.
+  - Preserve screen slot order, button placement, button hierarchy (primary vs. secondary vs. tertiary vs. icon), icons, dialogs, snackbars, and exact UI copy defined in `screens-wallet.md`, `screens-app-master.md`, and `copy-and-errors.md`.
 - **Case B — Host App Has NO Design System** (default Flutter template or minimal `MaterialApp` without a custom theme):
   - Apply the **Default Builder Rewards Design System** below verbatim.
 

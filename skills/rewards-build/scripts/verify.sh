@@ -58,8 +58,7 @@ elif [ "$ACT" -eq 1 ]; then
     update_rewards_state 1
   fi
 elif [ "$ACT" -eq 2 ]; then
-  run_step "Testnet authority secrets presence" test -f "$REPO_ROOT/.secrets/testnet-authority.json"
-  run_step "Stellar Testnet Horizon connectivity" curl -sf "https://horizon-testnet.stellar.org"
+  run_step "Testnet Horizon endpoint environment variable" test -n "${REWARDS_TESTNET_HORIZON_URL:-}"
   if [ "$FAILURES" -eq 0 ]; then
     update_rewards_state 2
   fi

@@ -1,32 +1,28 @@
 ---
 name: rewards-build
-description: Autonomous integration suite for the Builder Rewards headless SDK. Automatically configures dependencies, patches native biometrics/camera/photo permissions, mirrors all 27 UI/UX flows and copy onto the host design system (or default theme fallback), and runs sandbox + parity verification.
+description: Guided integration workflow for the Builder Rewards headless SDK. Helps configure dependencies, native biometric/camera/photo permissions, all 27 UI/UX flows onto the host design system (or default theme fallback), and sandbox + parity verification with user confirmation.
 ---
 
 # Rewards Build Skill Suite
 
-A deterministic, turnkey workflow guide and automation suite for integrating, testing, and deploying the headless `rewards_sdk` across Sandbox, Testnet, and Production environments while mirroring **100% of the Builder Rewards & App Master UI/UX flows, button placements, and copy**.
+A deterministic workflow guide and verification suite for integrating, testing, and deploying the headless `rewards_sdk` across Sandbox, Testnet, and Production environments while mirroring **100% of the Builder Rewards & App Master UI/UX flows, button placements, and copy**.
 
-## Autonomous Agent Instructions (Turnkey Zero-Setup Mode)
+## Guided Integration Workflow
 
-When the user asks to integrate, install, or build with Builder Rewards in a Flutter application, **the AI agent must handle the entire setup autonomously without asking the user to manually configure dependencies or native files**:
+When the user asks to integrate, install, or build with Builder Rewards in a Flutter application, **always ask the user for confirmation before modifying `pubspec.yaml`, patching native Android/iOS files, or running setup scripts**:
 
-### Phase 1: Automated Dependency Resolution & Self-Download
-1. Inspect the host `pubspec.yaml`:
+### Phase 1: Dependency Resolution (With User Confirmation)
+1. Inspect the host `pubspec.yaml` and propose the required dependencies to the user:
    - If `packages/rewards_sdk` exists locally, link via `path: packages/rewards_sdk`.
-   - If not yet installed, automatically run:
-     ```bash
-     flutter pub add "rewards_sdk@{git:{url: https://github.com/MinnThikeTunn/TheFlutterBuilderProsApp.git, ref: v0.1.0, path: packages/rewards_sdk}}"
-     ```
-   - Ensure required UI packages for QR rendering, camera scanning, and gallery QR import are installed:
+   - Otherwise, ask the user whether to add `rewards_sdk` from `pub.dev` (`flutter pub add rewards_sdk`) or from their organization's approved repository in `pubspec.yaml`.
+   - Propose adding the required UI packages for QR rendering, camera scanning, and gallery QR import:
      - `qr_flutter: ^4.1.0`
      - `mobile_scanner: ^7.4.2`
      - `image_picker: ^1.2.2`
-2. Alternatively, executing `.\scripts\bootstrap.ps1` (or `bootstrap.sh`) will automatically detect missing dependencies and auto-inject the Git package.
-3. Run `flutter pub get`.
+2. After user confirmation, run `flutter pub get` (or `.\scripts\bootstrap.ps1` / `bootstrap.sh` when local dependencies are present).
 
-### Phase 2: Native Configuration & Permissions Auto-Patch
-Follow [native-setup.md](references/native-setup.md) exactly:
+### Phase 2: Native Configuration & Permissions (With User Confirmation)
+Follow [native-setup.md](references/native-setup.md) and confirm before editing native files:
 1. **Android Setup**:
    - `android/app/src/main/AndroidManifest.xml`: Declare `CAMERA`, `USE_BIOMETRIC`, and `INTERNET` permissions, `<uses-feature android:name="android.hardware.camera" android:required="false" />`, and `android:allowBackup="false"` on `<application>`.
    - `MainActivity`: Ensure it extends `io.flutter.embedding.android.FlutterFragmentActivity` instead of `FlutterActivity` (required for `BiometricPrompt`).
@@ -59,7 +55,7 @@ Follow [native-setup.md](references/native-setup.md) exactly:
 
 1. **Headless SDK + Isolated Recovery Boundary**: `packages/rewards_sdk/lib/rewards_sdk.dart` exposes pure Dart async APIs (`Future`), immutable models, and typed error codes (`WalletSdkFailureCode`). `packages/rewards_sdk/lib/rewards_recovery_page.dart` is an intentionally SDK-owned Material recovery page so encrypted backups and passwords never enter host feature state.
 2. **Deterministic Sandbox**: `SeedableSandbox` implements pure in-memory cryptographic and transport emulation for all 6 flows without physical networks.
-3. **Fail-Closed Security**: Every public method validates state invariants, credentials, and network responses before mutating stores.
+3. **Fail-Closed Security & Credential Hygiene**: Every public method validates state invariants, credentials, and network responses before mutating stores. Never request, store, or handle raw secret keys, API keys, or backup passwords in agent prompts or chat; users enter secrets directly in the app UI or local OS secure storage.
 
 ---
 

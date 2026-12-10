@@ -4,10 +4,11 @@ This stage outlines the non-negotiable security requirements, cryptographic boun
 
 ## Production Security Gates
 
-1. **Strict Key Custody**:
+1. **Strict Key Custody & Agent Hygiene**:
    - The Issuer account secret MUST NEVER be stored on any mobile or client device.
    - The Issuer key should be stored in cold storage (hardware security module or offline multi-sig).
-   - Only the Distributor account secret is imported into App Master devices.
+   - Only the Distributor account secret is imported into App Master devices via the in-app secure UI.
+   - Never request, store, or handle raw secret keys, API keys, or backup passwords in agent prompts or chat.
 
 2. **Network Configuration**:
    - Mainnet Horizon Endpoint: Dedicated high-availability Horizon provider (e.g. SDF or private cluster).

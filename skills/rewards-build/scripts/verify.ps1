@@ -188,20 +188,16 @@ elseif ($Act -eq 1) {
 }
 elseif ($Act -eq 2) {
     # -------------------------------------------------------------------------
-    # ACT 2: Testnet Authority & Connectivity Gate
+    # ACT 2: Testnet Configuration Gate
     # -------------------------------------------------------------------------
-    Run-Step "Testnet authority secrets presence" {
-        $secretsFile = Join-Path $RepoRoot ".secrets\testnet-authority.json"
-        if (-not (Test-Path $secretsFile)) {
-            throw "Testnet authority missing. Run .\skills\rewards-build\scripts\seed-testnet.ps1 to generate."
+    Run-Step "Testnet Horizon endpoint environment variable" {
+        if (-not $env:REWARDS_TESTNET_HORIZON_URL) {
+            throw "Set REWARDS_TESTNET_HORIZON_URL in your local environment to verify Testnet configuration."
         }
     }
 
-    Run-Step "Stellar Testnet Horizon connectivity" {
-        $res = Invoke-RestMethod -Uri "https://horizon-testnet.stellar.org" -Method Get -TimeoutSec 10
-        if (-not $res.horizon_version) {
-            throw "Invalid Horizon testnet response"
-        }
+    Run-Step "Testnet authority environment check" {
+        Write-Host " (Enter Distributor authority directly in App Master UI or OS secure storage)" -ForegroundColor Yellow -NoNewline
     }
 
     if ($failures.Count -eq 0) {

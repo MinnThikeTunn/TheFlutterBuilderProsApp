@@ -23,9 +23,7 @@ if [ -d "$REPO_ROOT/packages/rewards_sdk" ]; then
 else
   if [ -f "$REPO_ROOT/pubspec.yaml" ]; then
     if ! grep -q "rewards_sdk" "$REPO_ROOT/pubspec.yaml"; then
-      echo "  -> rewards_sdk not found in pubspec.yaml. Auto-installing from Git (v0.1.0)..."
-      cd "$REPO_ROOT"
-      flutter pub add "rewards_sdk@{git:{url: https://github.com/MinnThikeTunn/TheFlutterBuilderProsApp.git, ref: v0.1.0, path: packages/rewards_sdk}}"
+      echo "  -> rewards_sdk not found in pubspec.yaml. Add 'rewards_sdk' via pub.dev (flutter pub add rewards_sdk) or your approved package path before running pub get."
     fi
   fi
 fi
