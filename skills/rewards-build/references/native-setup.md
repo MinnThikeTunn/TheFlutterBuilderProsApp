@@ -21,7 +21,7 @@ dependencies:
 ## Android Configuration
 
 ### 1. Permissions & Application Hardening (`android/app/src/main/AndroidManifest.xml`)
-Declare camera, biometric, and internet permissions, mark camera hardware optional, and disable Android auto-backup:
+Declare camera, biometric, and internet permissions, mark camera hardware optional, and disable Android auto-backup (`INTERNET` is required in the main manifest for release builds; debug builds inherit it from `android/app/src/debug/AndroidManifest.xml`, while `CAMERA`, `USE_BIOMETRIC`, `hardware.camera` (`required="false"`), and `android:allowBackup="false"` must always be in `android/app/src/main/AndroidManifest.xml`):
 
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -47,7 +47,7 @@ class MainActivity: FlutterFragmentActivity()
 ```
 
 ### 3. Minimum SDK Version (`android/app/build.gradle` or `build.gradle.kts`)
-Ensure `minSdkVersion >= 23`.
+Ensure `minSdk >= 23` (via `flutter.minSdkVersion` if `>= 23`, or explicitly `minSdk = 23` / `maxOf(flutter.minSdkVersion, 23)`).
 
 ### 4. KeyStore Options
 The SDK automatically utilizes Android KeyStore with AES-256-GCM hardware backing when available.

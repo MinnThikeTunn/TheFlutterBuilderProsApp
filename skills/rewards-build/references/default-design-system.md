@@ -55,9 +55,9 @@ Before generating any Builder Rewards or App Master UI, inspect the host Flutter
 ### Dimensions (`AppDimens`)
 - `screenPadding = 20.0` (`ListView` padding: `EdgeInsets.fromLTRB(20, 18, 20, 32)`)
 - `cardRadius = 24.0`
-- `cardInnerPadding = 18.0`
 - `avatarSize = 108.0`
 - `itemGap = 12.0`
+- Card inner padding (`EdgeInsets.all(18)`) is applied directly in `WalletCard` and `BuilderIdentityCard`.
 
 ### Navigation & Global Interaction Rules
 - **No bottom navigation bar** and **no navigation drawer**.
@@ -162,6 +162,15 @@ ThemeData buildDefaultRewardsTheme() {
       side: const BorderSide(color: border),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
       labelStyle: const TextStyle(color: violet, fontWeight: FontWeight.w600),
+    ),
+    navigationBarTheme: const NavigationBarThemeData(
+      backgroundColor: surface,
+      indicatorColor: violetSoft,
+      elevation: 2,
+      shadowColor: Color(0x1A231448),
+      labelTextStyle: WidgetStatePropertyAll(
+        TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+      ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
